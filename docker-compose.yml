@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  master:
+    build: .
+    container_name: db_master
+    ports:
+      - "8001:8001"
+    environment:
+      - NODE_ROLE=master
+    networks:
+      - cluster_net
+
+  follower1:
+    build: .
+    container_name: db_follower_1
+    ports:
+      - "8002:8001"
+    environment:
+      - NODE_ROLE=follower
+    networks:
+      - cluster_net
+
+  follower2:
+    build: .
+    container_name: db_follower_2
+    ports:
+      - "8003:8001"
+    environment:
+      - NODE_ROLE=follower
+    networks:
+      - cluster_net
+
+networks:
+  cluster_net:
+    driver: bridge
